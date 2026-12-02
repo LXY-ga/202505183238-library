@@ -15,6 +15,7 @@ import java.util.Map;
 public class MainWindow extends JFrame {
     private LibraryService service;
     private DefaultTableModel tableModel;
+    private JLabel statusLabel;
     private JTable recordTable;
 
     public MainWindow() {
@@ -61,7 +62,7 @@ public class MainWindow extends JFrame {
         add(scrollPane, BorderLayout.CENTER);
 
         // 底部状态栏
-        JLabel statusLabel = new JLabel("就绪 | 当前记录数：" + service.getTotalCount());
+        statusLabel = new JLabel("就绪 | 当前记录数：" + service.getTotalCount());
         add(statusLabel, BorderLayout.SOUTH);
 
         // 按钮事件
@@ -98,6 +99,9 @@ public class MainWindow extends JFrame {
                     r.getRenewCount()
             };
             tableModel.addRow(row);
+        }
+        if (statusLabel != null) {
+            statusLabel.setText("就绪 | 当前记录数：" + service.getTotalCount());
         }
     }
 

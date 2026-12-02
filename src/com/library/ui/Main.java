@@ -1,4 +1,5 @@
 package com.library.ui;  //控制台主菜单，程序入口
+
 import com.library.dao.CsvImporter;
 import com.library.dao.DataStore;
 import com.library.entity.Record;
@@ -12,7 +13,9 @@ import java.time.LocalDate;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+
 import com.library.utils.WeatherKit;
+
 public class Main {
     public static void main(String[] args) {
         // 启动时自动加载本地持久化数据
@@ -27,7 +30,7 @@ public class Main {
         // 主循环，直到用户选择退出
         while (true) {
             printMainMenu();
-            int choice = InputUtil.readInt(0, 7, "请输入功能编号：");
+            int choice = InputUtil.readInt(0, 8, "请输入功能编号：");
 
             switch (choice) {
                 case 1 -> importCsvData(service);
@@ -37,6 +40,17 @@ public class Main {
                 case 5 -> showStatistics(service);
                 case 6 -> overdueMenu(service);
                 case 7 -> showAbout();
+                case 8 -> {
+                    // 检查是不是纯命令行环境（防止在 Linux/虚拟机 里崩溃）
+                    if (java.awt.GraphicsEnvironment.isHeadless()) {
+                        System.out.println("【提示】当前系统为纯命令行环境，不支持图形界面。请在 Windows 下运行此功能。");
+                    } else {
+                        // 启动 GUI 界面
+                        javax.swing.SwingUtilities.invokeLater(() -> {
+                            new com.library.gui.MainWindow().setVisible(true);
+                        });
+                    }
+                }
                 case 0 -> {
                     // 退出前自动保存数据
                     try {
@@ -61,6 +75,7 @@ public class Main {
         System.out.println("5. 统计总览");
         System.out.println("6. 逾期管理（变体B）");
         System.out.println("7. 关于");
+        System.out.println("8. 打开图形界面 (GUI)");
         System.out.println("0. 退出并保存");
         System.out.println("================================");
     }
@@ -226,7 +241,8 @@ public class Main {
             int choice = InputUtil.readInt(0, 3, "请输入选项：");
             switch (choice) {
                 case 1 -> showOverdueRecords(service);
-                case 2 -> System.out.println("全部逾期罚款总计：" + String.format("%.2f", service.getTotalFine()) + " 元");
+                case 2 ->
+                        System.out.println("全部逾期罚款总计：" + String.format("%.2f", service.getTotalFine()) + " 元");
                 case 3 -> showReminderList(service);
                 case 0 -> {
                     return;
